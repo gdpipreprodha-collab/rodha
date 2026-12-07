@@ -1,21 +1,9 @@
 import { useEffect, useState } from "react";
 import { X } from "lucide-react";
-import popupImage from "../assets/images/popup/popup-diwali-2026.webp";
+import popupImage from "../assets/images/popup/popup-omet-mocks.webp";
 
 export default function HomepagePopup() {
   const [isOpen, setIsOpen] = useState(true);
-
-  const handlePackageClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
-    event.preventDefault();
-    setIsOpen(false);
-    window.history.pushState(null, "", "/#package");
-
-    window.setTimeout(() => {
-      document
-        .getElementById("package")
-        ?.scrollIntoView({ behavior: "smooth", block: "start" });
-    }, 0);
-  };
 
   useEffect(() => {
     if (!isOpen) return;
@@ -42,7 +30,7 @@ export default function HomepagePopup() {
       className="fixed inset-0 z-[10000] flex items-center justify-center bg-black/80 p-3 backdrop-blur-sm sm:p-6"
       role="dialog"
       aria-modal="true"
-      aria-label="Rodha Diwali offer on CAT 2026 mock tests"
+      aria-label="Rodha OMET mocks for SNAP, NMAT and XAT"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) setIsOpen(false);
       }}
@@ -59,14 +47,16 @@ export default function HomepagePopup() {
         </button>
 
         <a
-          href="/#package"
-          onClick={handlePackageClick}
-          aria-label="View Rodha mock packages"
+          href="https://exam.rodha.co.in/packages/RodhaOMETsMockPackages/MTg1Mg=="
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={() => setIsOpen(false)}
+          aria-label="Explore Rodha OMET mock packages"
           className="block cursor-pointer"
         >
           <img
             src={popupImage}
-            alt="Rodha Diwali offer: CAT 2026 mock packages starting from ₹1,080, valid 2nd to 10th November"
+            alt="Rodha OMET Mocks with video solutions: SNAP 25 mocks ₹999, NMAT 15 mocks ₹999, SNAP + NMAT combo ₹1,499, XAT 10 mocks ₹1,499"
             className="block h-auto max-h-[94vh] w-full object-contain"
           />
         </a>
